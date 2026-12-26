@@ -1863,12 +1863,16 @@ export default function SculptureHero(props: SculptureHeroProps) {
         <Navbars
           navRef={navRef}
           brand={
-            <img
-              src={brand}
-              alt=""
-              className="h-12 md:h-16 w-auto max-w-[200px] object-contain shrink-0"
-              draggable={false}
-            />
+            (
+              <Image
+                src={brand}
+                alt=""
+                width={200}
+                height={64}
+                className="h-12 md:h-16 w-auto max-w-50 object-contain shrink-0"
+                draggable={false}
+              />
+            ) as unknown as string
           }
           navLinks={navLinks}
           navCta={navCta}
