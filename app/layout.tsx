@@ -1,16 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import SmoothScroll from "./components/animations/SmoothScroll";
+import { WordmarkFooter } from "./components/ui/footer/footer";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -19,11 +10,51 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col">
+        <SmoothScroll>
+          {children}
+          <WordmarkFooter
+            name="GDTID®"
+            legalName="GDTID Studio"
+            year={2026}
+            description="We shape products, identities and spaces with the precision of engineering and the patience of craft."
+            status="Available for new projects"
+            email="gederadea65@gmail.com"
+            columns={[
+              {
+                title: "Studio",
+                links: [
+                  { label: "Work", href: "/Work" },
+                  { label: "Approach", href: "/Approach" },
+                ],
+              },
+              {
+                title: "Company",
+                links: [
+                  { label: "About us", href: "/Aboutus" },
+                  { label: "Team", href: "/Team" },
+                  { label: "Contact", href: "/Contact" },
+                ],
+              },
+              {
+                title: "Legal",
+                links: [
+                  { label: "Privacy", href: "#" },
+                  { label: "Terms", href: "#" },
+                ],
+              },
+            ]}
+          />
+        </SmoothScroll>
+      </body>
     </html>
   );
 }
